@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDE Surrogate Weekly Digest</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1c2330;
+      --border: #30363d;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 40px 20px 72px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 32px; margin: 0 0 8px; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 15px; }
+    .issue-list { display: grid; gap: 18px; }
+    .issue-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      transition: border-color 0.15s ease;
+    }
+    .issue-card:hover { border-color: var(--cyan); }
+    .issue-meta { font-size: 12px; color: var(--amber); font-weight: 700; margin-bottom: 6px; }
+    .issue-title { font-size: 20px; font-weight: 700; margin: 0 0 8px; color: var(--text); }
+    .issue-desc { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 600; }
+    .cta {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .cta:hover { background: rgba(56, 189, 248, 0.24); text-decoration: none; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    @media (max-width: 640px) {
+      .issue-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Every Monday 08:00 CET/CEST · Transolver &amp; Neural Operators</span>
+      <h1>PDE Surrogate Weekly Digest</h1>
+      <p class="subtitle">최신 PDE Surrogate 논문(Transolver 기반 · Neural Operator 중심)을 직관 해설, Manim(3b1b) 애니메이션, 인터랙티브 시뮬레이터로 정리하는 주간 아카이브</p>
+    </header>
+
+    <main class="issue-list">
+      <!-- REPORTS_LIST_START -->
+      <article class="issue-card">
+        <div>
+          <div class="issue-meta">2026-12-31 · Issue #0 (Foundations Special)</div>
+          <h2 class="issue-title">Transolver ⭐ — Physics-Attention &amp; PDE Surrogate 5대 이정표</h2>
+          <p class="issue-desc">DeepONet → FNO → GINO → Transolver → Transolver++ (+ Poseidon). 3Blue1Brown 스타일 Manim 애니메이션과 인터랙티브 Physics-Attention 시뮬레이터 포함.</p>
+          <div class="links">
+            <a href="./reports/2026-12-31/">인터랙티브 리포트 열기</a>
+            <a href="./reports/2026-12-31/animation.mp4">Manim MP4</a>
+            <a href="https://github.com/semink/pde-surrogate-weekly/blob/main/reports/2026-12-31/README.md">GitHub Markdown</a>
+          </div>
+        </div>
+        <a class="cta" href="./reports/2026-12-31/">리포트 보기 →</a>
+      </article>
+      <!-- REPORTS_LIST_END -->
+    </main>
+
+    <footer>
+      Source Repository: <a href="https://github.com/semink/pde-surrogate-weekly">github.com/semink/pde-surrogate-weekly</a>
+    </footer>
+  </div>
+</body>
+</html>

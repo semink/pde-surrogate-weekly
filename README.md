@@ -21,7 +21,7 @@ pde-surrogate-weekly/
 <!-- ARCHIVE_TABLE_START -->
 | Date | Spotlight Paper | Highlights | Report | Visual |
 | :--- | :--- | :--- | :---: | :---: |
-| **2026-12-31** *(Issue #0)* | **Transolver** *(ICML 2024)* | Foundations Special: DeepONet → FNO → GINO → Transolver → Transolver++ (+ Poseidon) | [README](./reports/2026-12-31/README.md) · [HTML](./reports/2026-12-31/index.html) | [GIF](./reports/2026-12-31/animation.gif) · [MP4](./reports/2026-12-31/animation.mp4) |
+| **2026-12-31** *(Issue #0)* | **Transolver** *(ICML 2024)* | Foundations Special: DeepONet → FNO → GINO → Transolver → Transolver++ (+ Poseidon) | [Web (Live)](https://semink.github.io/pde-surrogate-weekly/reports/2026-12-31/) · [README](./reports/2026-12-31/README.md) | [GIF](./reports/2026-12-31/animation.gif) · [MP4](./reports/2026-12-31/animation.mp4) |
 <!-- ARCHIVE_TABLE_END -->
 
 ## Topics Tracked
