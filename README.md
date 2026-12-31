@@ -21,7 +21,7 @@ pde-surrogate-weekly/
 <!-- ARCHIVE_TABLE_START -->
 | Date | Spotlight Paper | Highlights | Report | Visual |
 | :--- | :--- | :--- | :---: | :---: |
-| *(첫 리포트가 다음 월요일 08:00 CET/CEST에 자동 생성됩니다)* | - | - | - | - |
+| **2026-12-31** *(Issue #0)* | **Transolver** *(ICML 2024)* | Foundations Special: DeepONet → FNO → GINO → Transolver → Transolver++ (+ Poseidon) | [README](./reports/2026-12-31/README.md) · [HTML](./reports/2026-12-31/index.html) | [GIF](./reports/2026-12-31/animation.gif) · [MP4](./reports/2026-12-31/animation.mp4) |
 <!-- ARCHIVE_TABLE_END -->
 
 ## Topics Tracked

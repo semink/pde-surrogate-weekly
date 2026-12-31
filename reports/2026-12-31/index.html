@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDE Surrogate Weekly — Issue #0 (Foundations Special)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1c2330;
+      --border: #30363d;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --coral: #ff6b6b;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 32px; margin: 0 0 8px; line-height: 1.25; }
+    h2 { font-size: 22px; margin: 36px 0 14px; display: flex; align-items: center; gap: 8px; }
+    h3 { font-size: 17px; margin: 0 0 8px; }
+    .subtitle { color: var(--muted); font-size: 15px; margin: 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .spotlight-banner {
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(167,139,250,0.10));
+      border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .quote-box {
+      border-left: 3px solid var(--amber);
+      background: rgba(251, 191, 36, 0.08);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 15px;
+    }
+    .video-wrap {
+      background: #090c10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .video-wrap video, .video-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    button.step-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button.step-btn:hover { color: var(--text); border-color: var(--cyan); }
+    button.step-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+    canvas#simCanvas {
+      width: 100%;
+      height: 320px;
+      display: block;
+      background: #090d14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .sim-caption {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      min-height: 44px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .slider-label strong { color: var(--text); font-family: ui-monospace, monospace; }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .metric-box .label { font-size: 12px; color: var(--muted); }
+    .metric-box .val { font-size: 20px; font-weight: 700; font-family: ui-monospace, monospace; margin-top: 4px; }
+    .paper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .paper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .paper-card.spotlight {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.25);
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag.cyan { color: var(--cyan); border-color: rgba(56,189,248,0.4); }
+    .tag.amber { color: var(--amber); border-color: rgba(251,191,36,0.4); }
+    .tag.violet { color: var(--violet); border-color: rgba(167,139,250,0.4); }
+    .tag.emerald { color: var(--emerald); border-color: rgba(52,211,153,0.4); }
+    .eq-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: #090d14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      color: #e2e8f0;
+      margin: 10px 0;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 24px; }
+      .metric-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="eyebrow">Issue #0 · Foundations Special · 2026-12-31</span>
+      <h1>PDE Surrogate 핵심 이정표 리포트</h1>
+      <p class="subtitle">DeepONet → FNO → GINO → <strong>Transolver (Spotlight)</strong> → Transolver++ : 비정형 메시와 백만 포인트 산업 시뮬레이션까지의 직관적 여정</p>
+    </header>
+
+    <section class="spotlight-banner">
+      <div class="tag-row">
+        <span class="tag cyan">⭐ Spotlight Paper</span>
+        <span class="tag amber">ICML 2024</span>
+        <span class="tag violet">arXiv:2402.02366</span>
+      </div>
+      <h2 style="margin-top: 4px;">Transolver: A Fast Transformer Solver for PDEs on General Geometries</h2>
+      <div class="quote-box">
+        <strong>한 문장 핵심 직관:</strong> 10만 개의 메시 점이 서로 1:1로 대화(<em>O(N²)</em>)하는 대신, 비슷한 물리적 상태(정체점·고속 흡입부·경계층·후류)를 공유하는 점들끼리 <strong>M ≈ 64개의 물리 대표단(Physics-Aware Token)</strong>으로 모여 전역 상호작용을 계산한 뒤 각 점에 결과를 되돌려줍니다.
+      </div>
+      <div class="video-wrap">
+        <video controls autoplay loop muted playsinline poster="./animation.gif">
+          <source src="./animation.mp4" type="video/mp4" />
+          <img src="./animation.gif" alt="Transolver Physics-Attention Manim Animation" />
+        </video>
+      </div>
+      <p style="font-size: 13px; color: var(--muted); margin: 0;">
+        ▲ Manim Community v0.22.1 (3Blue1Brown 스타일)로 렌더링된 Physics-Attention 3단계 애니메이션 ·
+        <a href="./manim_scene.py">Manim 소스코드 보기</a> ·
+        <a href="https://arxiv.org/abs/2402.02366" target="_blank">arXiv 원문</a>
+      </p>
+    </section>
+
+    <h2>1. 인터랙티브 Physics-Attention 시뮬레이터</h2>
+    <div class="card">
+      <div class="controls" id="stepControls">
+        <button class="step-btn active" data-step="0">0. 비정형 메시 &amp; O(N²) 병목</button>
+        <button class="step-btn" data-step="1">1. Slice (물리 상태 그룹핑)</button>
+        <button class="step-btn" data-step="2">2. Physics-Attention (O(M²))</button>
+        <button class="step-btn" data-step="3">3. Deslice (메시 복원)</button>
+      </div>
+      <canvas id="simCanvas"></canvas>
+      <div class="sim-caption" id="simCaption"></div>
+    </div>
+
+    <h2>2. 복잡도 절감 계산기: Standard Attention vs. Transolver</h2>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>메시 포인트 수 (N)</span>
+              <strong id="nVal">100,000</strong>
+            </div>
+            <input id="nSlider" type="range" min="1000" max="1000000" step="1000" value="100000" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>물리 슬라이스 토큰 수 (M)</span>
+              <strong id="mVal">64</strong>
+            </div>
+            <input id="mSlider" type="range" min="8" max="128" step="8" value="64" />
+          </div>
+          <div class="eq-box">
+            Standard: O(N²) &nbsp;&nbsp;vs.&nbsp;&nbsp; Transolver: O(2·N·M + M²) ≈ O(N)
+          </div>
+        </div>
+        <div class="metric-grid" style="grid-template-columns: 1fr; gap: 10px; margin-top: 0;">
+          <div class="metric-box">
+            <div class="label">Standard Attention 연산 쌍 (N²)</div>
+            <div class="val" id="stdOps" style="color: var(--coral);">10.0B</div>
+          </div>
+          <div class="metric-box">
+            <div class="label">Transolver Physics-Attention (2NM + M²)</div>
+            <div class="val" id="trOps" style="color: var(--emerald);">12.8M</div>
+          </div>
+          <div class="metric-box">
+            <div class="label">이론적 연산 절감 배수</div>
+            <div class="val" id="speedup" style="color: var(--amber);">781×</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>3. PDE Surrogate 5대 이정표 (+ Bonus)</h2>
+    <div class="paper-grid">
+      <div class="paper-card">
+        <div>
+          <div class="tag-row"><span class="tag">1세대 · 2019/2021</span><span class="tag">Nature MI</span></div>
+          <h3>DeepONet</h3>
+          <p style="font-size: 14px; color: var(--muted);">
+            입력 함수를 인코딩하는 <strong>Branch Net</strong>과 쿼리 좌표를 인코딩하는 <strong>Trunk Net</strong>의 내적으로 비선형 연산자를 보편 근사합니다. Mesh-free 연산자 학습의 문을 열었습니다.
+          </p>
+        </div>
+        <a href="https://arxiv.org/abs/1910.03193" target="_blank">arXiv:1910.03193 →</a>
+      </div>
+
+      <div class="paper-card">
+        <div>
+          <div class="tag-row"><span class="tag">2세대 · 2020/2021</span><span class="tag">ICLR 2021</span></div>
+          <h3>Fourier Neural Operator (FNO)</h3>
+          <p style="font-size: 14px; color: var(--muted);">
+            전역 적분 커널을 <strong>FFT 주파수 공간의 가중 곱셈</strong>으로 치환했습니다. 저해상도 학습 후 고해상도 추론(Zero-shot Super-resolution)이 가능하지만 정규 격자에 제약됩니다.
+          </p>
+        </div>
+        <a href="https://arxiv.org/abs/2010.08895" target="_blank">arXiv:2010.08895 →</a>
+      </div>
+
+      <div class="paper-card">
+        <div>
+          <div class="tag-row"><span class="tag">3세대 · 2023</span><span class="tag">NeurIPS 2023</span></div>
+          <h3>Geometry-Informed Neural Operator (GINO)</h3>
+          <p style="font-size: 14px; color: var(--muted);">
+            <strong>SDF + GNO</strong>로 복잡한 3D 비정형 형상을 잠재 정규 격자에 매핑한 뒤 <strong>FNO</strong>로 전역 유동을 풀어 대형 3D 공력 시뮬레이션으로 확장했습니다.
+          </p>
+        </div>
+        <a href="https://arxiv.org/abs/2309.00583" target="_blank">arXiv:2309.00583 →</a>
+      </div>
+
+      <div class="paper-card spotlight">
+        <div>
+          <div class="tag-row"><span class="tag cyan">4세대 · Spotlight</span><span class="tag amber">ICML 2024</span></div>
+          <h3>Transolver ⭐</h3>
+          <p style="font-size: 14px; color: var(--muted);">
+            비정형 메시의 점들을 학습 가능한 <strong>Physics-Aware Slices</strong>로 묶어 선형 복잡도 <strong>Physics-Attention</strong>을 수행합니다. 6개 표준 벤치마크 평균 <strong>22% 상대 오차 개선</strong> 및 OOD 99% 순위 상관을 달성했습니다.
+          </p>
+        </div>
+        <a href="https://arxiv.org/abs/2402.02366" target="_blank">arXiv:2402.02366 →</a>
+      </div>
+
+      <div class="paper-card">
+        <div>
+          <div class="tag-row"><span class="tag emerald">5세대 · Million-Scale</span><span class="tag">ICML 2025</span></div>
+          <h3>Transolver++</h3>
+          <p style="font-size: 14px; color: var(--muted);">
+            <strong>Ada-Temp + Gumbel-Softmax (Eidetic States)</strong>로 슬라이스 붕괴를 해결하고, 중복 투영 제거(단일 GPU 1.2M 점) 및 <strong>0.25 MB 상수 통신 병렬화</strong>로 최대 250만 메시 점 산업 시뮬레이션을 돌파했습니다 (+13% 표준 / +20%+ 대형).
+          </p>
+        </div>
+        <a href="https://arxiv.org/abs/2502.02414" target="_blank">arXiv:2502.02414 →</a>
+      </div>
+
+      <div class="paper-card">
+        <div>
+          <div class="tag-row"><span class="tag violet">Bonus · Foundation Model</span><span class="tag">NeurIPS 2024</span></div>
+          <h3>Poseidon (ETH Zurich)</h3>
+          <p style="font-size: 14px; color: var(--muted);">
+            Multi-scale Operator Transformer에 시간 조건부 LayerNorm과 반군(semi-group) 사전학습을 결합해, 소량의 데이터로 다양한 미학습 PDE에 전이되는 범용 파운데이션 모델을 제시했습니다.
+          </p>
+        </div>
+        <a href="https://arxiv.org/abs/2405.19101" target="_blank">arXiv:2405.19101 →</a>
+      </div>
+    </div>
+
+    <footer>
+      PDE Surrogate Weekly Digest · Archive: <a href="https://github.com/semink/pde-surrogate-weekly">semink/pde-surrogate-weekly</a> ·
+      매주 월요일 08:00 (Europe/Zurich) 자동 업데이트
+    </footer>
+  </div>
+
+  <script>
+    // Interactive Physics-Attention Canvas Simulator
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    const captionEl = document.getElementById('simCaption');
+    let currentStep = 0;
+    let t = 0;
+
+    const COLORS = ['#ff6b6b', '#38bdf8', '#fbbf24', '#a78bfa'];
+    const LABELS = ['z₁ 정체점 (고압)', 'z₂ 상부 흡입 (고속)', 'z₃ 하부 경계층', 'z₄ 후류 와류'];
+    const CAPTIONS = [
+      '<strong>문제:</strong> 익형 주변의 비정형 메시 점 N개가 모두 1:1 Attention(빨간 선)을 계산하면 O(N²)으로 메모리와 연산이 폭발합니다.',
+      '<strong>Step 1 · Slice:</strong> 각 메시 점이 학습된 가중치 wᵢⱼ = Softmax(Proj(xᵢ))에 따라 비슷한 물리 상태를 가진 4개의 Physics Token(z₁~z₄)으로 모입니다.',
+      '<strong>Step 2 · Physics-Attention:</strong> 압축된 M개 토큰끼리만 전역 Self-Attention(O(M²))을 수행해 상류 고압 ↔ 상부 고속 ↔ 후류 와류 간 물리 결합을 학습합니다.',
+      '<strong>Step 3 · Deslice:</strong> 갱신된 토큰 z\'₁~z\'₄를 원래의 가중치 wᵢⱼ로 각 메시 점에 되돌려(x\'ᵢ = Σ wᵢⱼ z\'ⱼ) 연속 물리장을 복원합니다.'
+    ];
+
+    // Deterministic airfoil mesh points
+    const pts = [];
+    function airfoilY(xc) {
+      const th = 0.16;
+      return 5 * th * (0.2969 * Math.sqrt(Math.max(0, xc)) - 0.126 * xc - 0.3516 * xc * xc + 0.2843 * xc ** 3 - 0.1015 * xc ** 4);
+    }
+    for (let i = 0; i < 8; i++) {
+      const ang = 0.65 * Math.PI + (i / 7) * 0.7 * Math.PI;
+      pts.push({ rx: -0.34 + 0.08 * Math.cos(ang), ry: 0.14 * Math.sin(ang), z: 0 });
+    }
+    for (let i = 0; i < 9; i++) {
+      const xc = 0.1 + (i / 8) * 0.8;
+      const y = airfoilY(xc) * 0.62 + 0.05 * Math.sin(Math.PI * xc);
+      pts.push({ rx: -0.3 + xc * 0.56, ry: -(y + 0.08 + (i % 2) * 0.1), z: 1 });
+    }
+    for (let i = 0; i < 8; i++) {
+      const xc = 0.1 + (i / 7) * 0.8;
+      const y = -airfoilY(xc) * 0.62 + 0.05 * Math.sin(Math.PI * xc);
+      pts.push({ rx: -0.3 + xc * 0.56, ry: -y + 0.1 + (i % 2) * 0.09, z: 2 });
+    }
+    for (let i = 0; i < 9; i++) {
+      const dx = 0.05 + (i % 3) * 0.1;
+      const wy = (Math.floor(i / 3) - 1) * 0.14;
+      pts.push({ rx: 0.28 + dx, ry: wy + 0.04 * Math.sin(dx * 15), z: 3 });
+    }
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function draw() {
+      t += 0.025;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.32;
+      const cy = h * 0.5;
+      const scale = Math.min(w * 0.55, h * 1.1);
+
+      // Draw airfoil body
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= 30; i++) {
+        const xc = i / 30;
+        const px = cx + (-0.3 + xc * 0.56) * scale;
+        const py = cy - (airfoilY(xc) * 0.62 + 0.05 * Math.sin(Math.PI * xc)) * scale;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      for (let i = 30; i >= 0; i--) {
+        const xc = i / 30;
+        const px = cx + (-0.3 + xc * 0.56) * scale;
+        const py = cy - (-airfoilY(xc) * 0.62 + 0.05 * Math.sin(Math.PI * xc)) * scale;
+        ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = currentStep === 2 ? 'rgba(30,41,59,0.45)' : '#1e293b';
+      ctx.strokeStyle = currentStep === 2 ? 'rgba(226,232,240,0.3)' : '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      const screenPts = pts.map(p => ({
+        x: cx + p.rx * scale,
+        y: cy + p.ry * scale,
+        z: p.z
+      }));
+
+      // Step 0: Dense O(N^2) lines
+      if (currentStep === 0) {
+        ctx.strokeStyle = 'rgba(255, 107, 107, 0.14)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < screenPts.length; i += 2) {
+          for (let j = i + 2; j < screenPts.length; j += 2) {
+            ctx.beginPath();
+            ctx.moveTo(screenPts[i].x, screenPts[i].y);
+            ctx.lineTo(screenPts[j].x, screenPts[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Token cards on the right (Steps 1, 2, 3)
+      const tokenPos = [];
+      if (currentStep >= 1) {
+        const tx = w * 0.72;
+        const cardW = Math.min(200, w * 0.25);
+        for (let j = 0; j < 4; j++) {
+          const ty = h * (0.2 + j * 0.2);
+          tokenPos.push({ x: tx, y: ty, left: tx - cardW / 2 });
+          ctx.fillStyle = '#161b22';
+          ctx.strokeStyle = currentStep >= 2 ? '#fbbf24' : COLORS[j];
+          ctx.lineWidth = currentStep === 2 ? 2.4 : 1.8;
+          ctx.beginPath();
+          ctx.roundRect(tx - cardW / 2, ty - 20, cardW, 40, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = COLORS[j];
+          ctx.beginPath();
+          ctx.arc(tx - cardW / 2 + 18, ty, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#f0f6fc';
+          ctx.font = '600 12px sans-serif';
+          ctx.textBaseline = 'middle';
+          const lbl = currentStep >= 2 ? LABELS[j].replace('z', "z'") : LABELS[j];
+          ctx.fillText(lbl, tx - cardW / 2 + 32, ty);
+        }
+      }
+
+      // Step 1: Flowing particles mesh -> tokens
+      if (currentStep === 1) {
+        screenPts.forEach((p, idx) => {
+          const target = tokenPos[p.z];
+          ctx.strokeStyle = COLORS[p.z] + '44';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.quadraticCurveTo((p.x + target.left) / 2, (p.y + target.y) / 2 - 18, target.left, target.y);
+          ctx.stroke();
+
+          const prog = (t * 0.6 + idx * 0.09) % 1;
+          const mx = (1 - prog) * (1 - prog) * p.x + 2 * (1 - prog) * prog * ((p.x + target.left) / 2) + prog * prog * target.left;
+          const my = (1 - prog) * (1 - prog) * p.y + 2 * (1 - prog) * prog * ((p.y + target.y) / 2 - 18) + prog * prog * target.y;
+          ctx.fillStyle = COLORS[p.z];
+          ctx.beginPath();
+          ctx.arc(mx, my, 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Step 2: Global Attention arcs among M tokens
+      if (currentStep === 2) {
+        for (let i = 0; i < 4; i++) {
+          for (let j = i + 1; j < 4; j++) {
+            const p1 = tokenPos[i];
+            const p2 = tokenPos[j];
+            const pulse = 0.45 + 0.45 * Math.sin(t * 2 + i + j);
+            ctx.strokeStyle = COLORS[i];
+            ctx.globalAlpha = pulse;
+            ctx.lineWidth = 1.8 + 2.2 * pulse;
+            ctx.beginPath();
+            ctx.moveTo(p1.left - 4, p1.y);
+            ctx.bezierCurveTo(p1.left - 55 - (j - i) * 18, p1.y, p2.left - 55 - (j - i) * 18, p2.y, p2.left - 4, p2.y);
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Step 3: Deslice reverse pulses tokens -> mesh
+      if (currentStep === 3) {
+        screenPts.forEach((p, idx) => {
+          const src = tokenPos[p.z];
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.28)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(src.left, src.y);
+          ctx.quadraticCurveTo((p.x + src.left) / 2, (p.y + src.y) / 2 + 16, p.x, p.y);
+          ctx.stroke();
+
+          const prog = (t * 0.65 + idx * 0.09) % 1;
+          const mx = (1 - prog) * (1 - prog) * src.left + 2 * (1 - prog) * prog * ((p.x + src.left) / 2) + prog * prog * p.x;
+          const my = (1 - prog) * (1 - prog) * src.y + 2 * (1 - prog) * prog * ((p.y + src.y) / 2 + 16) + prog * prog * p.y;
+          ctx.fillStyle = '#34d399';
+          ctx.beginPath();
+          ctx.arc(mx, my, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Draw mesh points
+      screenPts.forEach(p => {
+        ctx.globalAlpha = currentStep === 2 ? 0.3 : 1;
+        ctx.fillStyle = currentStep === 0 ? '#94a3b8' : COLORS[p.z];
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, currentStep === 3 ? 5.2 : 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        if (currentStep === 3) {
+          ctx.strokeStyle = COLORS[p.z];
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 8 + 2 * Math.sin(t * 3), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      });
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(draw);
+    }
+
+    function setStep(s) {
+      currentStep = s;
+      captionEl.innerHTML = CAPTIONS[s];
+      document.querySelectorAll('.step-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.step) === s);
+      });
+    }
+    document.querySelectorAll('.step-btn').forEach(b => {
+      b.addEventListener('click', () => setStep(Number(b.dataset.step)));
+    });
+    setStep(0);
+    draw();
+
+    // Complexity Calculator
+    const nSlider = document.getElementById('nSlider');
+    const mSlider = document.getElementById('mSlider');
+    function fmt(x) {
+      if (x >= 1e12) return (x / 1e12).toFixed(1) + 'T';
+      if (x >= 1e9) return (x / 1e9).toFixed(1) + 'B';
+      if (x >= 1e6) return (x / 1e6).toFixed(1) + 'M';
+      if (x >= 1e3) return (x / 1e3).toFixed(1) + 'K';
+      return String(x);
+    }
+    function updateCalc() {
+      const N = Number(nSlider.value);
+      const M = Number(mSlider.value);
+      document.getElementById('nVal').textContent = N.toLocaleString();
+      document.getElementById('mVal').textContent = M;
+      const std = N * N;
+      const tr = 2 * N * M + M * M;
+      document.getElementById('stdOps').textContent = fmt(std);
+      document.getElementById('trOps').textContent = fmt(tr);
+      document.getElementById('speedup').textContent = Math.round(std / tr).toLocaleString() + '×';
+    }
+    nSlider.addEventListener('input', updateCalc);
+    mSlider.addEventListener('input', updateCalc);
+    updateCalc();
+  </script>
+</body>
+</html>
